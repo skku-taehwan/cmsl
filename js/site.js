@@ -12,7 +12,7 @@
   $("#site-header").outerHTML = `
   <header class="site-header"><div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/cmsl-logo.png" alt="CMSL logo">
-      <span class="t"><b>${esc(S.labEn)}</b><span>${esc(S.labKo)} · Sungkyunkwan University</span></span></a>
+      <span class="t"><b>${esc(S.labEn)}</b><span>${esc(S.labKo)}<em> · Sungkyunkwan University</em></span></span></a>
     <button class="menu-btn" aria-label="menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
     <ul class="nav">${tabs.map(([k, l, h]) => `<li><a href="${h}" class="${k === page ? "active" : ""}">${l}</a></li>`).join("")}</ul>
   </div></header>`;
@@ -45,7 +45,7 @@
     map.insertAdjacentHTML("beforeend", window.TEAMS.map(teamCard).join(""));
     $("#mob-car").insertAdjacentHTML("beforeend", window.TEAMS.map((t, i) => `
       <div class="hot ${t.part.pos} h-${t.cls}" data-team="${t.id}" style="left:${t.part.x}%;top:${t.part.y}%">
-        <span class="pin"></span><span class="lbl"><b>${i + 1}. ${esc(t.part.name)}</b><small>${esc(t.name.split(" (")[0])}</small></span></div>`).join(""));
+        <span class="pin"><i>${i + 1}</i></span><span class="lbl"><b>${i + 1}. ${esc(t.part.name)}</b><small>${esc(t.name.split(" (")[0])}</small></span></div>`).join(""));
     const drawLinks = () => {
       const svg = $("#mob-links"), box = map.getBoundingClientRect();
             svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
