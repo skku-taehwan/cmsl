@@ -1,0 +1,157 @@
+/* Shared header/footer + page renderers. Content lives in data.js. */
+(function () {
+  const S = window.SITE;
+  const page = document.body.dataset.page;
+  if (S.draft) document.body.classList.add("draft");
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const $ = sel => document.querySelector(sel);
+
+  /* ---------- header / footer ---------- */
+  const tabs = [["home", "Home", "index.html"], ["people", "People", "people.html"], ["research", "Research", "research.html"],
+    ["facilities", "Facilities", "facilities.html"], ["publication", "Publication", "publication.html"], ["news", "Event & News", "news.html"]];
+  $("#site-header").outerHTML = `
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/cmsl-logo.png" alt="CMSL logo">
+      <span class="t"><b>${esc(S.labEn)}</b><span>${esc(S.labKo)} · Sungkyunkwan University</span></span></a>
+    <button class="menu-btn" aria-label="menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <ul class="nav">${tabs.map(([k, l, h]) => `<li><a href="${h}" class="${k === page ? "active" : ""}">${l}</a></li>`).join("")}</ul>
+  </div></header>`;
+  $("#site-footer").outerHTML = `
+  <footer class="site-footer"><div class="wrap">
+    <div><b>${esc(S.labEn)} (${S.labShort})</b><br>${esc(S.dept)}<br>${esc(S.address)}</div>
+    <div>${S.room.startsWith("TODO") ? "" : esc(S.room) + "<br>"}${S.email.startsWith("TODO") ? "" : `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a><br>`}
+      © ${new Date().getFullYear()} ${S.labShort}, SKKU. All rights reserved.</div>
+  </div></footer>`;
+
+  const todo = msg => S.draft ? `<div class="todo">⚠ ${msg}</div>` : "";
+  const teamOf = id => window.TEAMS.find(t => t.id === id) || {};
+
+  /* ---------- team card (hero + research) ---------- */
+  const teamCard = t => `
+    <div class="team" data-team="${t.id}">
+      <h3><span class="dot c-${t.cls}"></span>${esc(t.name)}</h3>
+      <p class="goal">${esc(t.goal)}</p>
+      <div class="derive"><span class="ico c-${t.cls}">${window.TEAMS.indexOf(t) + 1}</span>
+        <span>Derived from <b>${esc(t.part.name)}</b> — ${esc(t.part.items)}</span></div>
+      <div class="tasks">${t.tasks.map(k => `
+        <div class="task"><div class="pic"><img src="${k.img}" alt="${esc(k.t)}" loading="lazy"></div>
+        <div class="cap"><b>${esc(k.t)}</b><span>${esc(k.d)}</span></div></div>`).join("")}</div>
+    </div>`;
+  const teamColor = { green: "#7cb342", am: "#e0883b", bsr: "#3d8fd1", battery: "#26a69a" };
+
+  /* ---------- HOME ---------- */
+  if (page === "home") {
+    const map = $("#mob-map");
+    map.insertAdjacentHTML("beforeend", window.TEAMS.map(teamCard).join(""));
+    $("#mob-car").insertAdjacentHTML("beforeend", window.TEAMS.map((t, i) => `
+      <div class="hot ${t.part.pos} h-${t.cls}" data-team="${t.id}" style="left:${t.part.x}%;top:${t.part.y}%">
+        <span class="pin"></span><span class="lbl"><b>${i + 1}. ${esc(t.part.name)}</b><small>${esc(t.name.split(" (")[0])}</small></span></div>`).join(""));
+    const drawLinks = () => {
+      const svg = $("#mob-links"), box = map.getBoundingClientRect();
+            svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      svg.innerHTML = [...map.querySelectorAll(".team")].map(el => {
+        const b = el.getBoundingClientRect(), hp = map.querySelector(`.hot[data-team="${el.dataset.team}"] .pin`).getBoundingClientRect();
+        const sx = hp.left + hp.width / 2 - box.left, sy = hp.top + hp.height / 2 - box.top;
+        const tx = b.left + b.width / 2 - box.left, ty = b.top - box.top;
+        const my = (sy + ty) / 2 + 20, col = teamColor[el.dataset.team];
+        const d = `M${sx},${sy} C${sx},${my} ${tx},${my} ${tx},${ty}`;
+        return `<path d="${d}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+          <path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" class="flow"/>
+          <circle cx="${tx}" cy="${ty}" r="6" fill="${col}"/>`;
+      }).join("");
+    };
+    window.addEventListener("resize", drawLinks);
+    window.addEventListener("load", drawLinks);
+    drawLinks();
+    $("#home-news").innerHTML = window.NEWS.slice(0, 3).map(n => `
+      <div class="news-item"><div class="d">${esc(n.date)}</div><div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div></div>`).join("");
+  }
+
+  /* ---------- PEOPLE ---------- */
+  if (page === "people") {
+    const P = window.PI;
+    const rows = a => a.map(([y, t]) => `<tr><td class="yr">${esc(y)}</td><td>${esc(t)}</td></tr>`).join("");
+    $("#pi").innerHTML = `
+      <div class="pi">
+        <div class="photo"><img src="${P.photo}" alt="Prof. ${esc(P.name)}"></div>
+        <div><h2>Prof. ${esc(P.name)} <span style="color:var(--muted);font-weight:500">(${esc(P.nameKo)})</span></h2>
+          <div class="role">${esc(P.title)}<br>${esc(P.sub)}</div>
+          ${todo("교수님 이메일·연구실 위치·전화번호를 data.js 의 PI 항목에 입력하세요.")}
+          ${P.email !== "TODO" ? `<p>✉ <a href="mailto:${esc(P.email)}">${esc(P.email)}</a></p>` : ""}
+          <h3>Research Interests</h3><ul class="dots">${P.interests.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          <h3 style="margin-top:28px">Education</h3><table class="tbl">${rows(P.education)}</table>
+        </div></div>
+      <div class="grid g2" style="margin-top:40px">
+        <div><h3>Professional Activities</h3><table class="tbl">${rows(P.positions)}</table></div>
+        <div><h3>Awards & Honors</h3><table class="tbl">${rows(P.awards)}</table></div>
+      </div>`;
+    const order = ["Researcher", "Ph.D.", "M.S./Ph.D.", "M.S.", "Intern", "Staff"];
+    const M = window.MEMBERS;
+    $("#members").innerHTML = M.length ? order.filter(g => M.some(m => m.group === g)).map(g => `
+      <h3 class="yr-h">${g}</h3><div class="grid g4">${M.filter(m => m.group === g).map(m => `
+        <div class="card member"><div class="avatar">${m.photo ? `<img src="${m.photo}" alt="">` : esc(m.name[0])}</div>
+          <h3>${esc(m.name)}</h3><div class="deg">${esc(m.group)}</div>
+          <p>${esc(m.interest)}</p>${m.email ? `<p><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ""}</div>`).join("")}</div>`).join("")
+      : todo("기존 홈페이지 People 탭의 구성원 목록(이름·과정·이메일·연구분야·사진)을 data.js 의 MEMBERS 에 옮겨 주세요.");
+    $("#alumni").innerHTML = window.ALUMNI.length ? `<table class="tbl"><tr><th>Name</th><th>Degree</th><th>Current Position</th></tr>${window.ALUMNI.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.degree)}</td><td>${esc(a.now)}</td></tr>`).join("")}</table>`
+      : todo("기존 홈페이지의 Alumni 목록을 data.js 의 ALUMNI 에 옮겨 주세요.");
+  }
+
+  /* ---------- RESEARCH ---------- */
+  if (page === "research") {
+    $("#teams").innerHTML = window.TEAMS.map(teamCard).join("");
+    $("#themes").innerHTML = window.THEMES.map(th => {
+      const t = teamOf(th.team);
+      return `<div class="theme" id="theme-${th.no}">
+        <div class="fig"><img src="${th.img}" alt="${esc(th.title)}" loading="lazy"></div>
+        <div><div class="num">THEME ${th.no}</div><span class="tag t-${t.cls}">${esc(t.name)}</span>
+          <h3>${esc(th.title)}</h3><p>${esc(th.desc)}</p>
+          <ul class="dots">${th.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          <div class="refs">📄 ${esc(th.refs)}</div></div></div>`;
+    }).join("");
+  }
+
+  /* ---------- FACILITIES ---------- */
+  if (page === "facilities") {
+    const F = window.FACILITIES;
+    $("#facilities").innerHTML = F.length ? `<div class="grid g3">${F.map(f => `
+      <div class="card">${f.img ? `<div class="img"><img src="${f.img}" alt="" loading="lazy"></div>` : ""}
+      <div class="body"><span class="tag t-bat">${esc(f.category)}</span><h3>${esc(f.name)}</h3>
+      ${f.model ? `<p><b>${esc(f.model)}</b></p>` : ""}<p>${esc(f.desc)}</p></div></div>`).join("")}</div>`
+      : todo("기존 홈페이지 Facilities 탭의 장비 목록(장비명·모델·설명·사진)을 data.js 의 FACILITIES 에 옮겨 주세요. 사진은 assets/img/facilities/ 에 넣으면 됩니다.");
+  }
+
+  /* ---------- PUBLICATION ---------- */
+  if (page === "publication") {
+    let type = "journal", q = "";
+    const draw = () => {
+      const list = window.PUBS.filter(p => p.type === type && (!q || JSON.stringify(p).toLowerCase().includes(q)))
+        .sort((a, b) => b.year - a.year);
+      const years = [...new Set(list.map(p => p.year))];
+      $("#pubs").innerHTML = list.length ? years.map(y => `<h3 class="yr-h">${y}</h3><ol class="pubs">${list.filter(p => p.year === y).map(p => `
+        <li>${p.authors ? esc(p.authors) + ", " : ""}${p.title ? `<span class="ttl">“${esc(p.title)}”</span>, ` : ""}<span class="ven">${esc(p.venue)}</span> ${esc(p.vol)}
+        ${!p.title && p.topic && S.draft ? `<br><small style="color:#a07a00">TODO title · topic: ${esc(p.topic)}</small>` : ""}
+        ${p.doi ? ` <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</li>`).join("")}</ol>`).join("")
+        : `<p style="color:var(--muted)">No entries yet.</p>`;
+    };
+    document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-type]").forEach(x => x.classList.remove("on")); b.classList.add("on"); type = b.dataset.type; draw();
+    });
+    $("#q").oninput = e => { q = e.target.value.toLowerCase(); draw(); };
+    draw();
+  }
+
+  /* ---------- NEWS ---------- */
+  if (page === "news") {
+    let cat = "All";
+    const draw = () => {
+      $("#news").innerHTML = window.NEWS.filter(n => cat === "All" || n.cat === cat).map(n => `
+        <div class="news-item"><div class="d">${esc(n.date)}<br><span class="tag ${n.cat === "Event" ? "t-am" : "t-bsr"}" style="margin-top:6px">${n.cat}</span></div>
+        <div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${n.img ? `<img src="${n.img}" alt="" loading="lazy" style="margin-top:12px;border-radius:10px;border:1px solid var(--line);max-width:560px">` : ""}</div></div>`).join("");
+    };
+    document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-cat]").forEach(x => x.classList.remove("on")); b.classList.add("on"); cat = b.dataset.cat; draw();
+    });
+    draw();
+  }
+})();
