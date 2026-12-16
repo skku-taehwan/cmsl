@@ -204,11 +204,6 @@ window.ALUMNI = [
   {"name": "Stephanie Kyungbin Lee, Devin Prate, David Chun, Mike Yeager, Thomas Dodge, Maxwell Fleming, Kyle Egelhofer, Christopher Dudley, Sean Naughton", "year": null, "desc": "Undergraduates"}
 ];
 
-/* ---------- Facilities (TODO: replace with the old Facilities tab list) ---------- */
-window.FACILITIES = [
-  // { name:"Dynamic Mechanical Analyzer (DMA)", model:"", category:"Material Characterization", desc:"", img:"assets/img/facilities/dma.jpg" },
-];
-
 /* ---------- Publications ----------
    type: "journal" | "conference";  doi -> the title links to https://doi.org/<doi>
    Journal/conference list imported from OpenAlex (author A5007172471, ORCID 0000-0003-3491-5738), 255 items.

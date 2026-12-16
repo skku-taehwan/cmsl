@@ -8,7 +8,6 @@ index.html        Home (대표 이미지: Future Mobility → 4개 팀, 흰 배�
 assets/img/future-mobility.jpg  가운데 미래 모빌리티 사진 (같은 이름으로 교체하면 바로 반영)
 people.html       People (Professor / Members / Alumni)
 research.html     Research (4개 팀 + 5개 연구 테마)
-facilities.html   Facilities
 publication.html  Publication (Journal / Conference, 제목→DOI 링크, 검색 기능)
 news.html         Event & News
 js/data.js        ← 모든 콘텐츠는 이 파일 하나에서 수정
@@ -19,7 +18,6 @@ assets/img/cmsl-hero-future-mobility.png  대표 이미지 단독 PNG (3200px)
 ## 콘텐츠 옮기기 (TODO)
 `js/data.js`에서 `TODO` 항목을 채웁니다. `SITE.draft = true`인 동안에는 노란 안내 박스가 보이고, 오픈 전에 `false`로 바꾸면 사라집니다.
 - MEMBERS / ALUMNI: 기존 People 탭
-- FACILITIES: 기존 Facilities 탭 (사진은 `assets/img/facilities/`)
 - PUBS: OpenAlex에서 가져온 논문 목록 (누락·오류 확인 필요)
 - NEWS: 기존 Event & News 탭
 - SITE / PI: 연구실 호실, 이메일, 전화번호

@@ -8,7 +8,7 @@
 
   /* ---------- header / footer ---------- */
   const tabs = [["home", "Home", "index.html"], ["people", "People", "people.html"], ["research", "Research", "research.html"],
-    ["facilities", "Facilities", "facilities.html"], ["publication", "Publication", "publication.html"], ["news", "Event & News", "news.html"]];
+    ["publication", "Publication", "publication.html"], ["news", "Event & News", "news.html"]];
   $("#site-header").outerHTML = `
   <header class="site-header"><div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/cmsl-logo.png" alt="CMSL logo">
@@ -118,16 +118,6 @@
           <ul class="dots">${th.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
           <div class="refs">📄 ${esc(th.refs)}</div></div></div>`;
     }).join("");
-  }
-
-  /* ---------- FACILITIES ---------- */
-  if (page === "facilities") {
-    const F = window.FACILITIES;
-    $("#facilities").innerHTML = F.length ? `<div class="grid g3">${F.map(f => `
-      <div class="card">${f.img ? `<div class="img"><img src="${f.img}" alt="" loading="lazy"></div>` : ""}
-      <div class="body"><span class="tag t-bat">${esc(f.category)}</span><h3>${esc(f.name)}</h3>
-      ${f.model ? `<p><b>${esc(f.model)}</b></p>` : ""}<p>${esc(f.desc)}</p></div></div>`).join("")}</div>`
-      : todo("기존 홈페이지 Facilities 탭의 장비 목록(장비명·모델·설명·사진)을 data.js 의 FACILITIES 에 옮겨 주세요. 사진은 assets/img/facilities/ 에 넣으면 됩니다.");
   }
 
   /* ---------- PUBLICATION ---------- */
