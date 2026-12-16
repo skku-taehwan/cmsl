@@ -5,7 +5,7 @@
    to hide the yellow migration notes.
    ========================================================================== */
 window.SITE = {
-  draft: true,
+  draft: false,
   labEn: "Composite Materials & Structures Laboratory",
   labShort: "CMSL",
   labKo: "복합재료 및 구조해석 연구실",

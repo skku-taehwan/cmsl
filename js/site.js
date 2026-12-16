@@ -23,7 +23,7 @@
       © ${new Date().getFullYear()} ${S.labShort}, SKKU. All rights reserved.</div>
   </div></footer>`;
 
-  const todo = msg => S.draft ? `<div class="todo">⚠ ${msg}</div>` : "";
+  const todo = msg => S.draft ? `<div class="todo">⚠ ${msg}</div>` : `<p style="color:var(--muted)">Coming soon.</p>`;
   const teamOf = id => window.TEAMS.find(t => t.id === id) || {};
 
   /* ---------- team card (hero + research) ---------- */
@@ -76,7 +76,7 @@
         <div class="photo"><img src="${P.photo}" alt="Prof. ${esc(P.name)}"></div>
         <div><h2>Prof. ${esc(P.name)} <span style="color:var(--muted);font-weight:500">(${esc(P.nameKo)})</span></h2>
           <div class="role">${esc(P.title)}<br>${esc(P.sub)}</div>
-          ${todo("교수님 이메일·연구실 위치·전화번호를 data.js 의 PI 항목에 입력하세요.")}
+          ${S.draft ? todo("교수님 이메일·연구실 위치·전화번호를 data.js 의 PI 항목에 입력하세요.") : ""}
           ${P.email !== "TODO" ? `<p>✉ <a href="mailto:${esc(P.email)}">${esc(P.email)}</a></p>` : ""}
           <h3>Research Interests</h3><ul class="dots">${P.interests.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
           <h3 style="margin-top:28px">Education</h3><table class="tbl">${rows(P.education)}</table>
