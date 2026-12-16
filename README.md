@@ -9,7 +9,7 @@ assets/img/future-mobility.jpg  가운데 미래 모빌리티 사진 (같은 이
 people.html       People (Professor / Members / Alumni)
 research.html     Research (4개 팀 + 5개 연구 테마)
 facilities.html   Facilities
-publication.html  Publication (Journal / Conference / Patent, 검색 기능)
+publication.html  Publication (Journal / Conference, 제목→DOI 링크, 검색 기능)
 news.html         Event & News
 js/data.js        ← 모든 콘텐츠는 이 파일 하나에서 수정
 assets/img/       로고·사진·연구 그림 (PPT에서 추출)
@@ -20,7 +20,7 @@ assets/img/cmsl-hero-future-mobility.png  대표 이미지 단독 PNG (3200px)
 `js/data.js`에서 `TODO` 항목을 채웁니다. `SITE.draft = true`인 동안에는 노란 안내 박스가 보이고, 오픈 전에 `false`로 바꾸면 사라집니다.
 - MEMBERS / ALUMNI: 기존 People 탭
 - FACILITIES: 기존 Facilities 탭 (사진은 `assets/img/facilities/`)
-- PUBS: 기존 Publication 탭. 현재는 PPT에 인용된 저널명·권호만 들어 있습니다(논문 제목은 비어 있음).
+- PUBS: OpenAlex에서 가져온 논문 목록 (누락·오류 확인 필요)
 - NEWS: 기존 Event & News 탭
 - SITE / PI: 연구실 호실, 이메일, 전화번호
 

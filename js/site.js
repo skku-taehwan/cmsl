@@ -133,7 +133,7 @@
       $("#pubs").innerHTML = list.length ? years.map(y => `<h3 class="yr-h">${y}</h3><ol class="pubs">${list.filter(p => p.year === y).map(p => `
         <li>${p.doi ? `<a class="ttl" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="ttl">${esc(p.title)}</span>`}
         <div class="au">${hl(p.authors)}</div>
-        <div><span class="ven">${esc(p.venue)}</span>${p.vol ? ", " + esc(p.vol) : ""}${p.year && p.type !== "patent" ? " (" + p.year + ")" : ""}
+        <div><span class="ven">${esc(p.venue)}</span>${p.vol ? ", " + esc(p.vol) : ""}${p.year ? " (" + p.year + ")" : ""}
         ${p.doi ? ` · <a class="doi" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}</div></li>`).join("")}</ol>`).join("")
         : `<p style="color:var(--muted)">No entries yet.</p>`;
     };

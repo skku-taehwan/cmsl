@@ -133,7 +133,7 @@ window.FACILITIES = [
 ];
 
 /* ---------- Publications ----------
-   type: "journal" | "conference" | "patent";  doi -> the title links to https://doi.org/<doi>
+   type: "journal" | "conference";  doi -> the title links to https://doi.org/<doi>
    Journal/conference list imported from OpenAlex (author A5007172471, ORCID 0000-0003-3491-5738), 255 items.
    To add a paper: copy one line and edit it. */
 window.PUBS = [
@@ -391,8 +391,7 @@ window.PUBS = [
   {"type": "conference", "year": 2004, "authors": "Jonghwan Suhr, Nikhil A. Koratkar, Pulickel Madhavapanicker Ajayan", "title": "Damping characterization of carbon nanotube thin films", "venue": "Proceedings of SPIE", "vol": "5386, 153–161", "doi": "10.1117/12.532625"},
   {"type": "conference", "year": 2003, "authors": "Ashish Modi, Jonghwan Suhr, Nikhil A. Koratkar, Eric Andrew Lass, Pulickel Madhavapanicker Ajayan", "title": "Temperature Effects on Resistivity of Mesoscopic Nanotube Ensembles", "venue": "AIAA/ASME/ASCE/AHS/ASC Structures, Structural Dynamics, and Materials Conference (SDM)", "vol": "", "doi": "10.2514/6.2003-1767"},
   {"type": "journal", "year": 2002, "authors": "M-W Suh, Jonghwan Suhr, W-H Yang", "title": "Condensed joint matrix method for the joint structure of a vehicle body", "venue": "Proceedings of the Institution of Mechanical Engineers Part D Journal of Automobile Engineering", "vol": "216(1), 35–41", "doi": "10.1243/0954407021528887"},
-  {"type": "journal", "year": 2001, "authors": "Myung‐Won Suh, Won-Ho Yang, Jonghwan Suhr", "title": "Analysis of the joint structure of the vehicle body by condensed joint matrix method", "venue": "KSME International Journal", "vol": "15(12), 1639–1646", "doi": "10.1007/bf03185118"},
-  {"type": "patent", "year": 2021, "authors": "Hyundai Motor Co., Hwaseung Materials, SKKU (J. Suhr, S. H. Cho, B. Yoon)", "title": "열가소성 탄성체 조성물 및 이에 의하여 제조된 열가소성 탄성체 (Thermoplastic elastomer composition and thermoplastic elastomer produced thereby)", "venue": "Korean patent (registered); filed in US·China·Germany", "vol": "2021.03.02", "doi": ""}
+  {"type": "journal", "year": 2001, "authors": "Myung‐Won Suh, Won-Ho Yang, Jonghwan Suhr", "title": "Analysis of the joint structure of the vehicle body by condensed joint matrix method", "venue": "KSME International Journal", "vol": "15(12), 1639–1646", "doi": "10.1007/bf03185118"}
 ];
 
 /* ---------- Event & News ---------- */
