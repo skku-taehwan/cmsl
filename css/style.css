@@ -236,7 +236,7 @@ body.draft .todo{display:block;background:#fff7e0;border:1px dashed #e0a800;colo
 }
 @media (max-width:680px){.mob-map{grid-template-columns:1fr;grid-template-areas:"center" "green" "am" "bsr" "battery"}}
 
-.members-grid{grid-template-columns:repeat(5,1fr)}
+.members-grid{grid-template-columns:repeat(4,1fr)}
 @media (max-width:980px){.members-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.members-grid{grid-template-columns:repeat(2,1fr)}}
 .member .avatar{box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
