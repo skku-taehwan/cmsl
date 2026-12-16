@@ -14,7 +14,6 @@ news.html         Event & News
 js/data.js        ← 모든 콘텐츠는 이 파일 하나에서 수정
 assets/img/       로고·사진·연구 그림 (PPT에서 추출)
 assets/img/cmsl-hero-future-mobility.png  대표 이미지 단독 PNG (3200px)
-CNAME             GitHub Pages 커스텀 도메인 설정 (composite-moduli.org)
 ```
 
 ## 콘텐츠 옮기기 (TODO)
@@ -34,8 +33,9 @@ python3 -m http.server 8000
 ## composite-moduli.org 도메인으로 오픈하기 (GitHub Pages, 무료)
 1. 이 폴더를 GitHub 저장소(예: `cmsl-homepage`)에 올립니다.
 2. 저장소의 Settings → Pages → Source를 `main` 브랜치 `/ (root)`로 설정합니다.
-3. Custom domain에 `composite-moduli.org`를 입력하고 **Enforce HTTPS**를 켭니다. (`CNAME` 파일이 이미 들어 있습니다.)
-4. 도메인을 구입한 업체(가비아, 후이즈 등)의 DNS 설정에서 아래 레코드를 넣습니다.
+3. 미리보기: https://skku-taehwan.github.io/cmsl/ 에서 확인합니다.
+4. 오픈할 때: 아래 DNS 레코드를 넣은 뒤 Custom domain에 `composite-moduli.org`를 입력하고 **Enforce HTTPS**를 켭니다. (이때 GitHub가 CNAME 파일을 자동으로 만듭니다.)
+5. 도메인을 구입한 업체(가비아, 후이즈 등)의 DNS 설정에서 아래 레코드를 넣습니다.
 
 | 종류 | 호스트 | 값 |
 |---|---|---|
