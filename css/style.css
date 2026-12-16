@@ -240,3 +240,15 @@ body.draft .todo{display:block;background:#fff7e0;border:1px dashed #e0a800;colo
 @media (max-width:980px){.members-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.members-grid{grid-template-columns:repeat(2,1fr)}}
 .member .avatar{box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
+
+.member p.ct{font-size:11.5px;margin:4px 0 0;overflow-wrap:anywhere;letter-spacing:-.01em}
+.members-grid .member{padding:22px 8px}
+.member.parttime .avatar{background:#e8f1f3;color:var(--teal-700);font-size:34px}
+.member.parttime p{font-size:13px}
+.alumni{display:grid;gap:0}
+.al-year{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.al-y{font-size:22px;font-weight:800;color:var(--teal-700)}
+.al-year ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.al-year li b{display:block;font-size:15px}
+.al-year li span{display:block;font-size:13.5px;color:var(--muted)}
+@media (max-width:760px){.al-year{grid-template-columns:1fr;gap:6px}.al-year ul{grid-template-columns:1fr}}

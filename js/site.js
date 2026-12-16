@@ -87,13 +87,22 @@
       </div>`;
     const order = ["Post-doc Researcher", "Student", "Staff"];
     const M = window.MEMBERS;
+    const PT = window.PART_TIME;
+    const ptCard = PT ? `<div class="card member parttime"><div class="avatar">+${PT.count}</div>
+          <h3>${PT.count} Part-time Students</h3><div class="deg">${esc(PT.role)}</div>
+          <p><b>Company</b><br>${esc(PT.company)}</p></div>` : "";
     $("#members").innerHTML = M.length ? order.filter(g => M.some(m => m.group === g)).map(g => `
       <h3 class="yr-h">${g === "Student" ? "Students" : g}</h3><div class="grid g4 members-grid">${M.filter(m => m.group === g).map(m => `
-        <div class="card member"><div class="avatar">${m.photo ? `<img src="${m.photo}" alt="">` : esc(m.name[0])}</div>
+        <div class="card member"><div class="avatar">${m.photo ? `<img src="${m.photo}" alt="${esc(m.name)}" loading="lazy">` : esc(m.name[0])}</div>
           <h3>${esc(m.name)}</h3>${m.role ? `<div class="deg">${esc(m.role)}</div>` : ""}
-          <p>${esc(m.interest)}</p>${m.email ? `<p><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ""}</div>`).join("")}</div>`).join("")
+          ${m.interest ? `<p>${esc(m.interest)}</p>` : ""}
+          ${m.email ? `<p class="ct">✉ <a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ""}
+          ${m.phone ? `<p class="ct">☎ ${esc(m.phone)}</p>` : ""}</div>`).join("")}${g === "Student" ? ptCard : ""}</div>`).join("")
       : todo("기존 홈페이지 People 탭의 구성원 목록(이름·과정·이메일·연구분야·사진)을 data.js 의 MEMBERS 에 옮겨 주세요.");
-    $("#alumni").innerHTML = window.ALUMNI.length ? `<table class="tbl"><tr><th>Name</th><th>Degree</th><th>Current Position</th></tr>${window.ALUMNI.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.degree)}</td><td>${esc(a.now)}</td></tr>`).join("")}</table>`
+    const A = window.ALUMNI, ys = [...new Set(A.map(a => a.year))];
+    $("#alumni").innerHTML = A.length ? `<div class="alumni">${ys.map(y => `
+      <div class="al-year"><div class="al-y">${y ?? "Others"}</div><ul>${A.filter(a => a.year === y).map(a => `
+        <li><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></li>`).join("")}</ul></div>`).join("")}</div>`
       : todo("기존 홈페이지의 Alumni 목록을 data.js 의 ALUMNI 에 옮겨 주세요.");
   }
 
