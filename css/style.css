@@ -123,7 +123,12 @@ ol.pubs{list-style:none;padding:0;margin:0}
 #pubs{counter-reset:p}
 ol.pubs li{padding:14px 0 14px 54px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
 ol.pubs li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:14px;width:38px;text-align:right;color:var(--muted);font-weight:700}
-ol.pubs .ttl{font-weight:700;color:var(--ink)}
+ol.pubs .ttl{font-weight:700;color:var(--ink);display:inline-block;margin-bottom:2px}
+ol.pubs a.ttl:hover{color:var(--teal-500)}
+ol.pubs .au{color:var(--ink-2);font-size:14px}
+ol.pubs .au b{color:var(--teal-700)}
+ol.pubs a.doi{font-size:13px;font-weight:700}
+#pub-count{color:var(--muted);font-size:14px}
 ol.pubs .ven{font-style:italic;color:var(--teal-700)}
 .yr-h{font-size:20px;margin:30px 0 4px;color:var(--teal-700)}
 

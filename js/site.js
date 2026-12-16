@@ -125,13 +125,16 @@
   if (page === "publication") {
     let type = "journal", q = "";
     const draw = () => {
+      $("#pub-count").textContent = window.PUBS.filter(p => p.type === type).length + " items";
       const list = window.PUBS.filter(p => p.type === type && (!q || JSON.stringify(p).toLowerCase().includes(q)))
         .sort((a, b) => b.year - a.year);
       const years = [...new Set(list.map(p => p.year))];
+      const hl = a => esc(a).replace(/(Jonghwan Suhr|J\. Suhr)/g, "<b>$1</b>");
       $("#pubs").innerHTML = list.length ? years.map(y => `<h3 class="yr-h">${y}</h3><ol class="pubs">${list.filter(p => p.year === y).map(p => `
-        <li>${p.authors ? esc(p.authors) + ", " : ""}${p.title ? `<span class="ttl">“${esc(p.title)}”</span>, ` : ""}<span class="ven">${esc(p.venue)}</span> ${esc(p.vol)}
-        ${!p.title && p.topic && S.draft ? `<br><small style="color:#a07a00">TODO title · topic: ${esc(p.topic)}</small>` : ""}
-        ${p.doi ? ` <a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}</li>`).join("")}</ol>`).join("")
+        <li>${p.doi ? `<a class="ttl" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="ttl">${esc(p.title)}</span>`}
+        <div class="au">${hl(p.authors)}</div>
+        <div><span class="ven">${esc(p.venue)}</span>${p.vol ? ", " + esc(p.vol) : ""}${p.year && p.type !== "patent" ? " (" + p.year + ")" : ""}
+        ${p.doi ? ` · <a class="doi" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}</div></li>`).join("")}</ol>`).join("")
         : `<p style="color:var(--muted)">No entries yet.</p>`;
     };
     document.querySelectorAll("[data-type]").forEach(b => b.onclick = () => {
