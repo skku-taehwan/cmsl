@@ -118,10 +118,31 @@ window.PI = {
     ["2010","Core Faculty Member, Center for Composite Materials (CCM), University of Delaware, USA"]]
 };
 
-/* group: "Researcher" | "Ph.D." | "M.S./Ph.D." | "M.S." | "Intern" | "Staff"
-   TODO: migrate all members from the old People tab. */
+/* group: "Post-doc Researcher" | "Student" | "Staff"
+   role: e.g. "Ph.D. Candidate", "M.S. Candidate", "Administrative Assistant" (optional)
+   email / interest: optional. photo: assets/img/people/<name>.jpg (square) */
 window.MEMBERS = [
-  // { name:"홍길동 (Gildong Hong)", group:"Ph.D.", email:"", interest:"", photo:"assets/img/people/hong.jpg" },
+  {"name": "Min-Kyeom Kim", "group": "Post-doc Researcher", "role": "", "email": "", "interest": "", "photo": "assets/img/people/min-kyeom-kim.jpg"},
+  {"name": "Ziyang Duan", "group": "Post-doc Researcher", "role": "", "email": "", "interest": "", "photo": "assets/img/people/ziyang-duan.jpg"},
+  {"name": "Eun Young Oh", "group": "Post-doc Researcher", "role": "", "email": "", "interest": "", "photo": "assets/img/people/eunyoung-oh.jpg"},
+  {"name": "Taehwan Kim", "group": "Post-doc Researcher", "role": "", "email": "", "interest": "", "photo": "assets/img/people/taehwan-kim.jpg"},
+  {"name": "Tran Trung Tien", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/tran-trung-tien.jpg"},
+  {"name": "Seunghyun Kim", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/seunghyun-kim.jpg"},
+  {"name": "Juwon Kim", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/juwon-kim.jpg"},
+  {"name": "Yoon Jin Chang", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/yoon-jin-chang.jpg"},
+  {"name": "Taehoon Oh", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/taehoon-oh.jpg"},
+  {"name": "Nguyen Ha Tuyet Minh", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/nguyen-ha-tuyet-minh.jpg"},
+  {"name": "Siraphat Sukhobol", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/siraphat-sukhobol.jpg"},
+  {"name": "Kyungsun Lee", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/kyungsun-lee.jpg"},
+  {"name": "Seungwon Kim", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/seungwon-kim.jpg"},
+  {"name": "Huiying Jin", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/huiying-jin.jpg"},
+  {"name": "Eunseok Lee", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/eunseok-lee.jpg"},
+  {"name": "Min-gyeong Kwon", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/min-gyeong-kwon.jpg"},
+  {"name": "Kwangmin Kim", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/kwangmin-kim.jpg"},
+  {"name": "Hyun-seung Kang", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/hyun-seung-kang.jpg"},
+  {"name": "Minjae Jung", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/minjae-jung.jpg"},
+  {"name": "Yujin Park", "group": "Student", "role": "", "email": "", "interest": "", "photo": "assets/img/people/yujing-park.jpg"},
+  {"name": "Jin Kyung Kim", "group": "Staff", "role": "", "email": "", "interest": "", "photo": "assets/img/people/jinkyung-kim.jpg"}
 ];
 window.ALUMNI = [
   // { name:"", degree:"Ph.D. (2024)", now:"Hyundai Motor Company" },

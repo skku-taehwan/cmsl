@@ -85,12 +85,12 @@
         <div><h3>Professional Activities</h3><table class="tbl">${rows(P.positions)}</table></div>
         <div><h3>Awards & Honors</h3><table class="tbl">${rows(P.awards)}</table></div>
       </div>`;
-    const order = ["Researcher", "Ph.D.", "M.S./Ph.D.", "M.S.", "Intern", "Staff"];
+    const order = ["Post-doc Researcher", "Student", "Staff"];
     const M = window.MEMBERS;
     $("#members").innerHTML = M.length ? order.filter(g => M.some(m => m.group === g)).map(g => `
-      <h3 class="yr-h">${g}</h3><div class="grid g4">${M.filter(m => m.group === g).map(m => `
+      <h3 class="yr-h">${g === "Student" ? "Students" : g}</h3><div class="grid g4 members-grid">${M.filter(m => m.group === g).map(m => `
         <div class="card member"><div class="avatar">${m.photo ? `<img src="${m.photo}" alt="">` : esc(m.name[0])}</div>
-          <h3>${esc(m.name)}</h3><div class="deg">${esc(m.group)}</div>
+          <h3>${esc(m.name)}</h3>${m.role ? `<div class="deg">${esc(m.role)}</div>` : ""}
           <p>${esc(m.interest)}</p>${m.email ? `<p><a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ""}</div>`).join("")}</div>`).join("")
       : todo("기존 홈페이지 People 탭의 구성원 목록(이름·과정·이메일·연구분야·사진)을 data.js 의 MEMBERS 에 옮겨 주세요.");
     $("#alumni").innerHTML = window.ALUMNI.length ? `<table class="tbl"><tr><th>Name</th><th>Degree</th><th>Current Position</th></tr>${window.ALUMNI.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.degree)}</td><td>${esc(a.now)}</td></tr>`).join("")}</table>`
