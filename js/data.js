@@ -151,7 +151,7 @@ window.PART_TIME = { count: 9, role: "M.S. or Ph.D. Candidate", company: "Hyunda
 /* Alumni: newest first. year: graduation/leaving year (null = no year) */
 window.ALUMNI = [
   {"name": "Minhwan Hwang", "year": 2026, "desc": "M.S. graduate, currently works for Hyundai EP"},
-  {"name": "Yuan Quan", "year": 2026, "desc": "Ph.D. graduate"},
+  {"name": "Yuan Quan", "year": 2026, "desc": "Ph.D. graduate, currently works for Inner Mongolia First Machinery Group Co., Ltd."},
   {"name": "Yali Zhang", "year": 2026, "desc": "Post-doc"},
   {"name": "TAN BINH NGUYEN", "year": 2026, "desc": "Post-doc"},
   {"name": "Jinwoo Jang", "year": 2026, "desc": "M.S. graduate, currently works for Kumho Petrochemical"},
