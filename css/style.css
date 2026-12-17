@@ -309,3 +309,14 @@ img{height:auto}
   .mob-map .task .cap{border-left:0;border-top:1px solid var(--line)}
   .tasks{grid-template-columns:1fr}
 }
+
+/* hotspot -> team card navigation */
+a.hot{text-decoration:none;cursor:pointer}
+.hot .pin{transition:transform .15s}
+a.hot:hover .pin,a.hot:focus-visible .pin{transform:scale(1.18)}
+a.hot:hover .lbl,a.hot:focus-visible .lbl{filter:brightness(1.08);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.team{scroll-margin-top:88px}
+.team[data-team=bsr]{--fc:#3d8fd1}.team[data-team=green]{--fc:#7cb342}.team[data-team=battery]{--fc:#26a69a}.team[data-team=am]{--fc:#e0883b}
+.team.flash{animation:teamflash 1.8s ease-out}
+@keyframes teamflash{0%,35%{box-shadow:0 0 0 4px var(--fc),0 10px 30px rgba(15,44,54,.07)}100%{box-shadow:0 10px 30px rgba(15,44,54,.07)}}
+@media (max-width:760px){.team{scroll-margin-top:74px}}

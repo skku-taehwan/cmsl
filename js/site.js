@@ -28,7 +28,7 @@
 
   /* ---------- team card (hero + research) ---------- */
   const teamCard = t => `
-    <div class="team" data-team="${t.id}">
+    <div class="team" id="team-${t.id}" data-team="${t.id}">
       <h3><span class="dot c-${t.cls}"></span>${esc(t.name)}</h3>
       <p class="goal">${esc(t.goal)}</p>
       <div class="derive"><span class="ico c-${t.cls}">${window.TEAMS.indexOf(t) + 1}</span>
@@ -44,8 +44,19 @@
     const map = $("#mob-map");
     map.insertAdjacentHTML("beforeend", window.TEAMS.map(teamCard).join(""));
     $("#mob-car").insertAdjacentHTML("beforeend", window.TEAMS.map((t, i) => `
-      <div class="hot ${t.part.pos} h-${t.cls}" data-team="${t.id}" style="left:${t.part.x}%;top:${t.part.y}%">
-        <span class="pin"><i>${i + 1}</i></span><span class="lbl"><b>${i + 1}. ${esc(t.part.name)}</b><small>${esc(t.name.split(" (")[0])}</small></span></div>`).join(""));
+      <a class="hot ${t.part.pos} h-${t.cls}" href="#team-${t.id}" data-team="${t.id}" style="left:${t.part.x}%;top:${t.part.y}%" aria-label="${i + 1}. ${esc(t.part.name)}: ${esc(t.name)}">
+        <span class="pin"><i>${i + 1}</i></span><span class="lbl"><b>${i + 1}. ${esc(t.part.name)}</b><small>${esc(t.name.split(" (")[0])}</small></span></a>`).join(""));
+    /* click a hotspot or badge -> scroll to that team's card and flash it */
+    map.addEventListener("click", e => {
+      const a = e.target.closest(".hot");
+      if (!a) return;
+      const id = a.dataset.team, card = document.getElementById("team-" + id);
+      if (!card) return;
+      e.preventDefault();
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#team-" + id);
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    });
     const drawLinks = () => {
       const svg = $("#mob-links"), box = map.getBoundingClientRect();
             svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
