@@ -202,7 +202,6 @@ window.ALUMNI = [
   {"name": "Professor Gyo Woo Lee", "year": 2010, "desc": "Chonbuk National University, Korea"},
   {"name": "Antonie Muller", "year": 2010, "desc": "M.S. graduate from Arts et Métiers ParisTech, Paris, France"},
   {"name": "Eung-Chun Kang", "year": 2009, "desc": "M.S. graduate, currently works for Sauer-Danfoss-Daikin Ltd."},
-  {"name": "Stephanie Kyungbin Lee", "year": null, "desc": "Undergraduate"},
   {"name": "Devin Prate", "year": null, "desc": "Undergraduate"},
   {"name": "David Chun", "year": null, "desc": "Undergraduate"},
   {"name": "Mike Yeager", "year": null, "desc": "Undergraduate"},
