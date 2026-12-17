@@ -153,7 +153,7 @@ window.ALUMNI = [
   {"name": "Minhwan Hwang", "year": 2026, "desc": "M.S. graduate, currently works for Hyundai EP"},
   {"name": "Quan Yuan", "year": 2026, "desc": "Ph.D. graduate, currently works for Inner Mongolia First Machinery Group Co., Ltd."},
   {"name": "Yali Zhang", "year": 2026, "desc": "Post-doc"},
-  {"name": "Tan Binh Nguyen", "year": 2026, "desc": "Post-doc, currently works for INM – Leibniz Institute for New Materials (Energy Materials) as a Post Doctor"},
+  {"name": "Tan Binh Nguyen", "year": 2026, "desc": "Post-doc, currently works for Leibniz Institute for New Materials as a Post Doctor"},
   {"name": "Jinwoo Jang", "year": 2026, "desc": "M.S. graduate, currently works for Kumho Petrochemical"},
   {"name": "Eunyoung Oh", "year": 2026, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
   {"name": "Taehwan Kim", "year": 2026, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
