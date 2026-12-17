@@ -156,6 +156,7 @@ window.ALUMNI = [
   {"name": "TAN BINH NGUYEN", "year": 2026, "desc": "Post-doc"},
   {"name": "Jinwoo Jang", "year": 2026, "desc": "M.S. graduate, currently works for Kumho Petrochemical"},
   {"name": "Eunyoung Oh", "year": 2026, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
+  {"name": "Taehwan Kim", "year": 2026, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
   {"name": "Jung-ki Seo", "year": 2025, "desc": "M.S. graduate, currently works for LIG D&A (LIG Defense & Aerospace)"},
   {"name": "GODOY ZUNIGA MARCELA MARIA", "year": 2025, "desc": "Ph.D. graduate, currently works for Professor, Universidad Autonoma Nacional de Honduras"},
   {"name": "Ziyang Duan", "year": 2025, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
