@@ -153,7 +153,6 @@ window.ALUMNI = [
   {"name": "Minhwan Hwang", "year": 2026, "desc": "M.S. graduate, currently works for Hyundai EP"},
   {"name": "Quan Yuan", "year": 2026, "desc": "Ph.D. graduate, currently works for Inner Mongolia First Machinery Group Co., Ltd."},
   {"name": "Yali Zhang", "year": 2026, "desc": "Post-doc"},
-  {"name": "Tan Binh Nguyen", "year": 2026, "desc": "Post-doc, currently works for Leibniz Institute for New Materials as a Post Doctor"},
   {"name": "Jinwoo Jang", "year": 2026, "desc": "M.S. graduate, currently works for Kumho Petrochemical"},
   {"name": "Eunyoung Oh", "year": 2026, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
   {"name": "Taehwan Kim", "year": 2026, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
@@ -162,6 +161,7 @@ window.ALUMNI = [
   {"name": "Ziyang Duan", "year": 2025, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
   {"name": "Hyeon-yeol Cho", "year": 2025, "desc": "M.S. graduate, currently works for Hanwha Vision"},
   {"name": "Wonsik Jeong", "year": 2025, "desc": "M.S. graduate, currently works for Samsung Electro-Mechanics"},
+  {"name": "Tan Binh Nguyen", "year": 2025, "desc": "Post-doc, currently works for Leibniz Institute for New Materials as a Post Doctor"},
   {"name": "Yongjian Fang", "year": 2024, "desc": "Ph.D. graduate, currently works for Central South Univ. as an Associate Professor"},
   {"name": "Kyeonghoon Kang", "year": 2024, "desc": "M.S. graduate, currently works for Samsung Electronics"},
   {"name": "Taeho Park", "year": 2024, "desc": "M.S. graduate, currently works for LG Electronics"},
@@ -202,7 +202,15 @@ window.ALUMNI = [
   {"name": "Professor Gyo Woo Lee", "year": 2010, "desc": "Chonbuk National University, Korea"},
   {"name": "Antonie Muller", "year": 2010, "desc": "M.S. graduate from Arts et Métiers ParisTech, Paris, France"},
   {"name": "Eung-Chun Kang", "year": 2009, "desc": "M.S. graduate, currently works for Sauer-Danfoss-Daikin Ltd."},
-  {"name": "Stephanie Kyungbin Lee, Devin Prate, David Chun, Mike Yeager, Thomas Dodge, Maxwell Fleming, Kyle Egelhofer, Christopher Dudley, Sean Naughton", "year": null, "desc": "Undergraduates"}
+  {"name": "Stephanie Kyungbin Lee", "year": null, "desc": "Undergraduate"},
+  {"name": "Devin Prate", "year": null, "desc": "Undergraduate"},
+  {"name": "David Chun", "year": null, "desc": "Undergraduate"},
+  {"name": "Mike Yeager", "year": null, "desc": "Undergraduate"},
+  {"name": "Thomas Dodge", "year": null, "desc": "Undergraduate"},
+  {"name": "Maxwell Fleming", "year": null, "desc": "Undergraduate"},
+  {"name": "Kyle Egelhofer", "year": null, "desc": "Undergraduate"},
+  {"name": "Christopher Dudley", "year": null, "desc": "Undergraduate"},
+  {"name": "Sean Naughton", "year": null, "desc": "Undergraduate"}
 ];
 
 /* ---------- Publications ----------

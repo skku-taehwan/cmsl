@@ -111,9 +111,11 @@
           ${m.phone ? `<p class="ct">☎ ${esc(m.phone)}</p>` : ""}</div>`).join("")}${g === "Student" ? ptCard : ""}</div>`).join("")
       : todo("기존 홈페이지 People 탭의 구성원 목록(이름·과정·이메일·연구분야·사진)을 data.js 의 MEMBERS 에 옮겨 주세요.");
     const A = window.ALUMNI, ys = [...new Set(A.map(a => a.year))];
-    $("#alumni").innerHTML = A.length ? `<div class="alumni">${ys.map(y => `
-      <div class="al-year"><div class="al-y">${y ?? "Others"}</div><ul>${A.filter(a => a.year === y).map(a => `
-        <li><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></li>`).join("")}</ul></div>`).join("")}</div>`
+    const UG = A.filter(a => a.year == null);
+    $("#alumni").innerHTML = A.length ? `<div class="alumni">${ys.filter(y => y != null).map(y => `
+      <div class="al-year"><div class="al-y">${y}</div><ul>${A.filter(a => a.year === y).map(a => `
+        <li><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></li>`).join("")}</ul></div>`).join("")}
+      ${UG.length ? `<div class="al-year al-ug"><div class="al-y">Undergraduates</div><ul>${UG.map(a => `<li><b>${esc(a.name)}</b></li>`).join("")}</ul></div>` : ""}</div>`
       : todo("기존 홈페이지의 Alumni 목록을 data.js 의 ALUMNI 에 옮겨 주세요.");
   }
 

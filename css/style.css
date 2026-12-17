@@ -251,7 +251,11 @@ body.draft .todo{display:block;background:#fff7e0;border:1px dashed #e0a800;colo
 .al-year ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
 .al-year li b{display:block;font-size:15px}
 .al-year li span{display:block;font-size:13.5px;color:var(--muted)}
-@media (max-width:760px){.al-year{grid-template-columns:1fr;gap:6px}.al-year ul{grid-template-columns:1fr}}
+.al-ug{grid-template-columns:1fr;gap:10px}
+.al-ug .al-y{font-size:20px}
+.al-ug ul{grid-template-columns:repeat(4,1fr);gap:8px 28px}
+.al-ug li b{font-weight:600}
+@media (max-width:760px){.al-year{grid-template-columns:1fr;gap:6px}.al-year ul{grid-template-columns:1fr}.al-ug ul{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== Mobile refinements ===== */
 .hot .pin i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;opacity:0}
