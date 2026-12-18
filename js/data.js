@@ -500,7 +500,12 @@ window.PUBS = [
 ];
 
 /* ---------- Event & News ---------- */
+// NEWS fields: date, cat ("Event" | "News"), title, body, img (optional), link + source (optional: original article)
 window.NEWS = [
+  { date:"2026.11", cat:"Event", title:"Prof. Srikanth Pilla Concludes 2026 Speaking Schedule in South Korea",
+    body:"Prof. Srikanth Pilla (Director, UD Center for Composite Materials) gave a Distinguished Foreign Scholar Seminar at SKKU on Nov. 19, 2026 and met Prof. Jonghwan Suhr and the CMSL team to discuss joint research and student/researcher exchange. Photo: Smart & Soft 2026, Jeju.",
+    img:"assets/img/news/2026-11-pilla-skku.jpg",
+    link:"https://ccm.udel.edu/2026/12/16/prof-srikanth-pilla-concludes-2026-speaking-schedule-in-south-korea/", source:"UD Center for Composite Materials" },
   { date:"2026.09.22", cat:"Event", title:"Seminar: Engineering the Interface between Materials Science and Mechanical Engineering",
     body:"Prof. Jonghwan Suhr presented the lab's research on metal additive manufacturing, metamaterials, low-velocity impact, elastomer friction/NVH and the refuelable aluminum-air battery.", img:"" },
   { date:"2026.04.01", cat:"News", title:"Refuelable Aluminum-Air Battery Research Center (ARC) launched",

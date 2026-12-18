@@ -358,3 +358,5 @@ a.hot:hover .lbl,a.hot:focus-visible .lbl{filter:brightness(1.08);box-shadow:0 6
   .apps-links{display:none}
 }
 a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
+.news-item h3 a{color:inherit}.news-item h3 a:hover{color:var(--teal-500)}
+.news-item .src{margin-top:8px;font-size:13.5px;font-weight:700}

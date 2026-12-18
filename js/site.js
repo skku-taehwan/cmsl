@@ -103,7 +103,7 @@
       drawApps();
     }
     $("#home-news").innerHTML = window.NEWS.slice(0, 3).map(n => `
-      <div class="news-item"><div class="d">${esc(n.date)}</div><div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div></div>`).join("");
+      <div class="news-item"><div class="d">${esc(n.date)}</div><div><h3>${n.link ? `<a href="${n.link}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.body)}</p></div></div>`).join("");
   }
 
   /* ---------- PEOPLE ---------- */
@@ -190,7 +190,9 @@
     const draw = () => {
       $("#news").innerHTML = window.NEWS.filter(n => cat === "All" || n.cat === cat).map(n => `
         <div class="news-item"><div class="d">${esc(n.date)}<br><span class="tag ${n.cat === "Event" ? "t-am" : "t-bsr"}" style="margin-top:6px">${n.cat}</span></div>
-        <div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${n.img ? `<img src="${n.img}" alt="" loading="lazy" style="margin-top:12px;border-radius:10px;border:1px solid var(--line);max-width:560px">` : ""}</div></div>`).join("");
+        <div><h3>${n.link ? `<a href="${n.link}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.body)}</p>
+          ${n.img ? (n.link ? `<a href="${n.link}" target="_blank" rel="noopener">` : "") + `<img src="${n.img}" alt="${esc(n.title)}" loading="lazy" style="margin-top:12px;border-radius:10px;border:1px solid var(--line);max-width:560px">` + (n.link ? "</a>" : "") : ""}
+          ${n.link ? `<p class="src"><a href="${n.link}" target="_blank" rel="noopener">Read more${n.source ? " — " + esc(n.source) : ""} ↗</a></p>` : ""}</div></div>`).join("");
     };
     document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
       document.querySelectorAll("[data-cat]").forEach(x => x.classList.remove("on")); b.classList.add("on"); cat = b.dataset.cat; draw();
