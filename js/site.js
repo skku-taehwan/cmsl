@@ -169,7 +169,10 @@
       const list = window.PUBS.filter(p => p.type === type && (!q || JSON.stringify(p).toLowerCase().includes(q)))
         .sort((a, b) => b.year - a.year);
       const years = [...new Set(list.map(p => p.year))];
-      const hl = a => esc(a).replace(/(Jonghwan Suhr|J\. Suhr)/g, "<b>$1</b>");
+      /* bold the first author when he/she is a lab member (People or Alumni) */
+      const nk = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(Dr\.|Professor)\s+/, "").toLowerCase().replace(/[^a-z]/g, "");
+      const lab = new Set([...(window.MEMBERS || []), ...(window.ALUMNI || [])].map(m => nk(m.name)));
+      const hl = a => { const au = a.split(", "); return au.map((x, i) => i === 0 && lab.has(nk(x)) ? `<b>${esc(x)}</b>` : esc(x)).join(", "); };
       $("#pubs").innerHTML = list.length ? years.map(y => `<h3 class="yr-h">${y}</h3><ol class="pubs">${list.filter(p => p.year === y).map(p => `
         <li>${p.doi ? `<a class="ttl" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="ttl">${esc(p.title)}</span>`}
         <div class="au">${hl(p.authors)}</div>
