@@ -74,6 +74,34 @@
     window.addEventListener("resize", drawLinks);
     window.addEventListener("load", drawLinks);
     drawLinks();
+    /* applications section: teams → EV / UAM / Robotics / Data centers */
+    if (window.APPS && $("#apps-diagram")) {
+      const ad = $("#apps-diagram"), asvg = $("#apps-links");
+      $("#apps-teams").innerHTML = window.TEAMS.map((t, i) =>
+        `<a class="at" data-t="${t.id}" href="#team-${t.id}"><i>${i + 1}</i>${esc(t.name.split(" (")[0])}</a>`).join("");
+      $("#apps-cards").innerHTML = window.APPS.map(a => `
+        <div class="ac" data-a="${a.id}"><div class="ic">${a.icon}</div><h3>${esc(a.name)}</h3><span class="sub">${esc(a.sub)}</span>
+          <ul>${a.items.map(x => `<li class="${x.team}">${esc(x.text)}</li>`).join("")}</ul></div>`).join("");
+      const drawApps = () => {
+        const b = ad.getBoundingClientRect();
+        asvg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+        asvg.innerHTML = window.APPS.map(a => {
+          const ac = ad.querySelector(`.ac[data-a="${a.id}"]`).getBoundingClientRect(), n = a.items.length;
+          return a.items.map((x, k) => {
+            const at = ad.querySelector(`.at[data-t="${x.team}"]`);
+            if (!at) return "";
+            const r = at.getBoundingClientRect(), col = teamColor[x.team];
+            const sx = r.left + r.width / 2 - b.left, sy = r.bottom - b.top;
+            const tx = ac.left + ac.width * (k + 1) / (n + 1) - b.left, ty = ac.top - b.top, my = (sy + ty) / 2;
+            const d = `M${sx},${sy} C${sx},${my} ${tx},${my} ${tx},${ty}`;
+            return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-opacity=".6"/><circle cx="${tx}" cy="${ty}" r="4.5" fill="${col}"/>`;
+          }).join("");
+        }).join("");
+      };
+      window.addEventListener("resize", drawApps);
+      window.addEventListener("load", drawApps);
+      drawApps();
+    }
     $("#home-news").innerHTML = window.NEWS.slice(0, 3).map(n => `
       <div class="news-item"><div class="d">${esc(n.date)}</div><div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div></div>`).join("");
   }

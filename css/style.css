@@ -324,3 +324,37 @@ a.hot:hover .lbl,a.hot:focus-visible .lbl{filter:brightness(1.08);box-shadow:0 6
 .team.flash{animation:teamflash 1.8s ease-out}
 @keyframes teamflash{0%,35%{box-shadow:0 0 0 4px var(--fc),0 10px 30px rgba(15,44,54,.07)}100%{box-shadow:0 10px 30px rgba(15,44,54,.07)}}
 @media (max-width:760px){.team{scroll-margin-top:74px}}
+
+/* ---------- Applications ("Beyond the Car") ---------- */
+.apps-sec{padding:56px 0 64px;background:linear-gradient(#fff,#f3f8f9)}
+.apps-head{text-align:center;max-width:760px;margin:0 auto 26px}
+.apps-kicker{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--teal-500)}
+.apps-head h2{font-size:32px;margin:6px 0 10px;color:var(--teal-900)}
+.apps-head p{color:var(--muted);margin:0}
+.apps-diagram{position:relative}
+.apps-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.apps-teams,.apps-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;z-index:2}
+.apps-teams{margin-bottom:110px}
+.at{justify-self:center;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:#fff;padding:9px 16px 9px 9px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.at i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px}
+.at[data-t=bsr]{background:#3d8fd1}.at[data-t=bsr] i{color:#3d8fd1}
+.at[data-t=green]{background:#7cb342}.at[data-t=green] i{color:#7cb342}
+.at[data-t=battery]{background:#26a69a}.at[data-t=battery] i{color:#26a69a}
+.at[data-t=am]{background:#e0883b}.at[data-t=am] i{color:#e0883b}
+.ac{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(15,44,54,.07);text-align:left}
+.ac .ic{width:58px;height:58px;border-radius:14px;background:#e8f1f3;display:grid;place-items:center;margin-bottom:10px}
+.ac .ic svg{width:40px;height:40px;fill:none;stroke:var(--teal-700);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ac h3{margin:0;font-size:19px;color:var(--teal-900)}
+.ac .sub{font-size:12.5px;color:var(--teal-500);font-weight:700;letter-spacing:.04em}
+.ac ul{list-style:none;margin:12px 0 0;padding:0}
+.ac li{position:relative;padding:6px 0 6px 18px;font-size:13.8px;color:var(--ink-2);border-top:1px dashed var(--line)}
+.ac li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:9px;border-radius:50%}
+.ac li.bsr::before{background:#3d8fd1}.ac li.green::before{background:#7cb342}.ac li.battery::before{background:#26a69a}.ac li.am::before{background:#e0883b}
+@media (max-width:760px){
+.apps-head h2{font-size:24px}
+  .apps-teams{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+  .at{font-size:13px;justify-self:stretch;justify-content:flex-start}
+  .apps-cards{grid-template-columns:1fr;gap:14px}
+  .apps-links{display:none}
+}
+a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
