@@ -200,3 +200,9 @@
     draw();
   }
 })();
+
+/* world maps: on narrow screens start the scrollable map centred on Korea */
+document.querySelectorAll(".map-scroll").forEach(el => {
+  const c = () => { if (el.scrollWidth > el.clientWidth) el.scrollLeft = el.scrollWidth * 0.55 - el.clientWidth / 2; };
+  c(); window.addEventListener("load", c);
+});
