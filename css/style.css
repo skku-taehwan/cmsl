@@ -442,6 +442,5 @@ a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
 @media (max-width:640px){
   .map-desk{display:none}
   .map-mobile{display:block}
-  #collaborations .mapbox>.map-lg{display:none}
   .map-mobile .lw-g{grid-template-columns:repeat(3,1fr)}
 }
