@@ -195,10 +195,10 @@
   /* ---------- GLOBAL NETWORK: collaborator cards ---------- */
   if (page === "network" && window.COLLABORATORS && $("#collab-people")) {
     $("#collab-people").innerHTML = window.COLLABORATORS.map(c => `
-      <a class="gc card" href="${c.link}" target="_blank" rel="noopener">
-        <div class="gc-photo"><img src="${c.photo}" alt="${esc(c.name)}" loading="lazy"></div>
-        <h3>${esc(c.name)}</h3><p class="gc-t">${esc(c.title)}</p><p class="gc-i">${esc(c.inst)}</p>
-        <div class="gc-logo"><img src="assets/img/logos/${c.logo}.png" alt=""></div></a>`).join("");
+      <div class="gc card">
+        <div class="gc-logo"><img src="assets/img/logos/${c.logo}.png" alt="${esc(c.inst)}"></div>
+        <h3><a href="${c.link}" target="_blank" rel="noopener">${esc(c.name)} <span aria-hidden="true">↗</span></a></h3>
+        <p class="gc-t">${esc(c.title)}</p><p class="gc-i">${esc(c.inst)}</p></div>`).join("");
   }
 
   if (page === "news") {

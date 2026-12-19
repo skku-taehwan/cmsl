@@ -177,11 +177,11 @@ window.MEMBERS = [
 ];
 /* Shown as a card at the end of Students */
 
-/* Global collaborators (Global Network page). photo: square image; logo: assets/img/logos/<key>.png */
+/* Global collaborators (Global Network page). link: the professor's lab / center website (opened from the name); logo: assets/img/logos/<key>.png */
 window.COLLABORATORS = [
-  {"name": "Prof. Srikanth Pilla", "title": "Director, Center for Composite Materials", "inst": "University of Delaware, USA", "photo": "assets/img/collaborators/pilla.jpg", "logo": "ud", "link": "https://ccm.udel.edu/"},
-  {"name": "Prof. Pulickel M. Ajayan", "title": "Professor, Materials Science and NanoEngineering", "inst": "Rice University, USA", "photo": "assets/img/collaborators/ajayan.jpg", "logo": "rice", "link": "https://ajayan.rice.edu/"},
-  {"name": "Prof. Véronique Michaud", "title": "Laboratory for Processing of Advanced Composites (LPAC)", "inst": "EPFL, Switzerland", "photo": "assets/img/collaborators/michaud.jpg", "logo": "epfl", "link": "https://www.epfl.ch/labs/lpac/"}
+  {"name": "Prof. Srikanth Pilla", "title": "Director, UD Center for Composite Materials (UD-CCM); Associate Dean for Research, College of Engineering", "inst": "University of Delaware, USA", "logo": "ud", "link": "https://ccm.udel.edu/"},
+  {"name": "Prof. Pulickel M. Ajayan", "title": "Professor, Materials Science and NanoEngineering", "inst": "Rice University, USA", "logo": "rice", "link": "https://ajayan.rice.edu/"},
+  {"name": "Prof. Véronique Michaud", "title": "Head, Laboratory for Processing of Advanced Composites (LPAC)", "inst": "EPFL, Switzerland", "logo": "epfl", "link": "https://www.epfl.ch/labs/lpac/"}
 ];
 
 /* Alumni: newest first. year: graduation/leaving year (null = no year) */
