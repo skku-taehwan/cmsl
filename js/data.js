@@ -135,14 +135,14 @@ window.PI = {
     ["2010 – 2013","Assistant Professor, Dept. of Mechanical Eng., University of Delaware, DE, USA"],
     ["2007 – 2010","Assistant Professor, Dept. of Mechanical Eng., University of Nevada, Reno, NV, USA"]],
   awards:[
-    ["2010 – 2014","Technical Director, American Society of Mechanical Engineers (ASME)"],
     ["2020","Best Paper Award, Korean Society for Precision Engineering (KSPE)"],
-    ["—","Best & Outstanding Paper Awards, Korean Society for Composite Materials (KSCM) (10 times)"],
-    ["2007","Junior Faculty Award, University of Nevada"],
-    ["2009","Faculty Early Career Development (CAREER) Award, US National Science Foundation (NSF)"],
-    ["2011","Multidisciplinary University Research Initiative (MURI) Award, US Air Force Office of Scientific Research (AFOSR)"],
     ["2016","Selected as an Overseas Distinguished Expert by the Chinese Government"],
-    ["2010","Core Faculty Member, Center for Composite Materials (CCM), University of Delaware, USA"]]
+    ["2011","Multidisciplinary University Research Initiative (MURI) Award, US Air Force Office of Scientific Research (AFOSR)"],
+    ["2010 – 2014","Technical Director, American Society of Mechanical Engineers (ASME)"],
+    ["2010","Core Faculty Member, Center for Composite Materials (CCM), University of Delaware, USA"],
+    ["2009","Faculty Early Career Development (CAREER) Award, US National Science Foundation (NSF)"],
+    ["2007","Junior Faculty Award, University of Nevada"],
+    ["—","Best & Outstanding Paper Awards, Korean Society for Composite Materials (KSCM) (10 times)"]]
 };
 
 /* group: "Post-doc Researcher" | "Student" | "Part-time Student" | "Staff"  (optional "org": company · title)
