@@ -8,7 +8,7 @@
 
   /* ---------- header / footer ---------- */
   const tabs = [["home", "Home", "index.html"], ["people", "People", "people.html"], ["research", "Research", "research.html"],
-    ["publication", "Publication", "publication.html"], ["news", "Event & News", "news.html"]];
+    ["publication", "Publication", "publication.html"], ["network", "Global Network", "network.html"], ["news", "Event & News", "news.html"]];
   $("#site-header").outerHTML = `
   <header class="site-header"><div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/cmsl-logo.png" alt="CMSL logo">
