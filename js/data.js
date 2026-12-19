@@ -44,24 +44,25 @@ window.TEAMS = [
 
 /* ---------- Research themes (Research page) ---------- */
 /* ---------- APPLICATIONS (home page "Beyond the Car" section) ----------
-   Each item links one team (bsr | green | battery | am) to an application; a line is drawn for each item. */
+   Each item links one team (bsr | green | battery | am) to an application; a line is drawn for each item.
+   img: photo shown at the top of the card (EV, UAM, robot: seminar slides; data center: Unsplash). */
 window.APPS = [
-  {id: "ev", name: "Electric Vehicles", sub: "EV · PBV", icon: "<svg viewBox=\"0 0 48 48\"><path d=\"M7 30l3-9c1-3 3-4 6-4h16c3 0 5 1 6 4l3 9\"/><rect x=\"5\" y=\"29\" width=\"38\" height=\"8\" rx=\"3\"/><circle cx=\"14\" cy=\"37\" r=\"4\"/><circle cx=\"34\" cy=\"37\" r=\"4\"/><path d=\"M22 20l-3 6h5l-2 5\"/></svg>",
+  {id: "ev", name: "Electric Vehicles", sub: "EV · PBV", img: "assets/img/apps/ev.jpg",
    items: [
     {team: "bsr", text: "Tire & weatherstrip friction, wear, squeak noise"},
     {team: "green", text: "Eco-friendly interior parts, heated seats"},
     {team: "battery", text: "Crash-safe, lightweight battery packs"},
     {team: "am", text: "3D-printed body & chassis parts"}]},
-  {id: "uam", name: "Urban Air Mobility", sub: "UAM · Drones", icon: "<svg viewBox=\"0 0 48 48\"><rect x=\"17\" y=\"20\" width=\"14\" height=\"10\" rx=\"5\"/><path d=\"M17 25H8M31 25h9M8 25v-6M40 25v-6M3 19h10M35 19h10M21 30l-2 6M27 30l2 6\"/></svg>",
+  {id: "uam", name: "Urban Air Mobility", sub: "UAM · Drones", img: "assets/img/apps/uam.jpg",
    items: [
     {team: "green", text: "Lightweight, flame-retardant cabin composites"},
     {team: "battery", text: "Refuelable aluminum-air battery for long range"},
     {team: "am", text: "Lattice brackets & lightweight metal structures"}]},
-  {id: "robot", name: "Robotics", sub: "Humanoid · Industrial", icon: "<svg viewBox=\"0 0 48 48\"><path d=\"M8 40h14M15 40v-8l8-10 9 4\"/><circle cx=\"15\" cy=\"32\" r=\"3\"/><circle cx=\"23\" cy=\"22\" r=\"3\"/><path d=\"M32 26l6-4M38 22l4 3M38 22l2-5\"/></svg>",
+  {id: "robot", name: "Robotics", sub: "Humanoid · Industrial", img: "assets/img/apps/robot.jpg",
    items: [
     {team: "bsr", text: "Low-friction, quiet seals & grippers for joints"},
     {team: "am", text: "Topology-optimized, 3D-printed links & lattices"}]},
-  {id: "dc", name: "Data Centers", sub: "AI infrastructure", icon: "<svg viewBox=\"0 0 48 48\"><rect x=\"9\" y=\"6\" width=\"30\" height=\"10\" rx=\"2\"/><rect x=\"9\" y=\"19\" width=\"30\" height=\"10\" rx=\"2\"/><rect x=\"9\" y=\"32\" width=\"30\" height=\"10\" rx=\"2\"/><path d=\"M14 11h2M14 24h2M14 37h2M22 11h12M22 24h12M22 37h12\"/></svg>",
+  {id: "dc", name: "Data Centers", sub: "AI infrastructure", img: "assets/img/apps/dc.jpg",
    items: [
     {team: "green", text: "Flame-retardant & EMI-shielding enclosures"},
     {team: "battery", text: "Safe backup energy storage (ESS)"},

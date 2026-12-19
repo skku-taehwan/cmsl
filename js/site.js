@@ -77,11 +77,18 @@
     /* applications section: teams → EV / UAM / Robotics / Data centers */
     if (window.APPS && $("#apps-diagram")) {
       const ad = $("#apps-diagram"), asvg = $("#apps-links");
+      const TEAM_ICON = {
+        bsr: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/></svg>',
+        green: '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>',
+        battery: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M10 9.5l-2 3h4l-2 3"/></svg>',
+        am: '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>'};
+
       $("#apps-teams").innerHTML = window.TEAMS.map((t, i) =>
         `<a class="at" data-t="${t.id}" href="#team-${t.id}"><i>${i + 1}</i>${esc(t.name.split(" (")[0])}</a>`).join("");
       $("#apps-cards").innerHTML = window.APPS.map(a => `
-        <div class="ac" data-a="${a.id}"><div class="ic">${a.icon}</div><h3>${esc(a.name)}</h3><span class="sub">${esc(a.sub)}</span>
-          <ul>${a.items.map(x => `<li class="${x.team}">${esc(x.text)}</li>`).join("")}</ul></div>`).join("");
+        <div class="ac" data-a="${a.id}"><div class="ph"><img src="${a.img}" alt="${esc(a.name)}" loading="lazy"></div><div class="acb">
+          <h3>${esc(a.name)}</h3><span class="sub">${esc(a.sub)}</span>
+          <ul>${a.items.map(x => `<li class="${x.team}"><span class="ti">${TEAM_ICON[x.team] || ""}</span>${esc(x.text)}</li>`).join("")}</ul></div></div>`).join("");
       const drawApps = () => {
         const b = ad.getBoundingClientRect();
         asvg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
