@@ -434,3 +434,4 @@ a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
 .gc-t{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.45}
 .gc-i{margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--teal-500)}
 @media (max-width:900px){.gc-grid{grid-template-columns:1fr;max-width:420px}}
+@media (max-width:640px){.map-scroll svg.map-full{width:1100px}}
