@@ -118,6 +118,7 @@ window.PI = {
   title:"Professor, Department of Mechanical Engineering, Sungkyunkwan University",
   sub:"Director, Refuelable Aluminum-Air Battery Research Center",
   photo:"assets/img/prof-suhr.jpg",
+  scopus:"https://www.scopus.com/authid/detail.uri?authorId=7006624684",
   email:"TODO", office:"TODO", phone:"TODO",
   interests:["Green Composites","BSR (Buzz-Squeak-Rattle)","Additive Manufacturing","Refuelable Aluminum-Air Battery"],
   education:[

@@ -120,8 +120,9 @@
     $("#pi").innerHTML = `
       <div class="pi">
         <div class="photo"><img src="${P.photo}" alt="Prof. ${esc(P.name)}"></div>
-        <div><h2>Prof. ${esc(P.name)} <span style="color:var(--muted);font-weight:500">(${esc(P.nameKo)})</span></h2>
+        <div><h2>${P.scopus ? `<a class="pi-link" href="${P.scopus}" target="_blank" rel="noopener" title="Scopus author profile">Prof. ${esc(P.name)}</a>` : `Prof. ${esc(P.name)}`} <span style="color:var(--muted);font-weight:500">(${esc(P.nameKo)})</span></h2>
           <div class="role">${esc(P.title)}<br>${esc(P.sub)}</div>
+          ${P.scopus ? `<p class="pi-scopus"><a href="${P.scopus}" target="_blank" rel="noopener">Scopus profile ↗</a></p>` : ""}
           ${S.draft ? todo("교수님 이메일·연구실 위치·전화번호를 data.js 의 PI 항목에 입력하세요.") : ""}
           ${P.email !== "TODO" ? `<p>✉ <a href="mailto:${esc(P.email)}">${esc(P.email)}</a></p>` : ""}
           <h3>Research Interests</h3><ul class="dots">${P.interests.map(x => `<li>${esc(x)}</li>`).join("")}</ul>

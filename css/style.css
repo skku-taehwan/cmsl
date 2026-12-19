@@ -444,3 +444,6 @@ a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
   .map-mobile{display:block}
   .map-mobile .lw-g{grid-template-columns:repeat(3,1fr)}
 }
+.pi h2 a.pi-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(29,75,89,.3);text-underline-offset:5px}
+.pi h2 a.pi-link:hover{color:var(--teal-500);text-decoration-color:currentColor}
+.pi-scopus{margin:8px 0 0;font-size:14px;font-weight:700}
