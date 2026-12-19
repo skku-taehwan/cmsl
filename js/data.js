@@ -177,6 +177,13 @@ window.MEMBERS = [
 ];
 /* Shown as a card at the end of Students */
 
+/* Global collaborators (Global Network page). photo: square image; logo: assets/img/logos/<key>.png */
+window.COLLABORATORS = [
+  {"name": "Prof. Srikanth Pilla", "title": "Director, Center for Composite Materials", "inst": "University of Delaware, USA", "photo": "assets/img/collaborators/pilla.jpg", "logo": "ud", "link": "https://ccm.udel.edu/"},
+  {"name": "Prof. Pulickel M. Ajayan", "title": "Professor, Materials Science and NanoEngineering", "inst": "Rice University, USA", "photo": "assets/img/collaborators/ajayan.jpg", "logo": "rice", "link": "https://ajayan.rice.edu/"},
+  {"name": "Prof. Véronique Michaud", "title": "Laboratory for Processing of Advanced Composites (LPAC)", "inst": "EPFL, Switzerland", "photo": "assets/img/collaborators/michaud.jpg", "logo": "epfl", "link": "https://www.epfl.ch/labs/lpac/"}
+];
+
 /* Alumni: newest first. year: graduation/leaving year (null = no year) */
 window.ALUMNI = [
   {"name": "Baekhwan Kim", "year": 2027, "desc": "Ph.D. (expected Feb. 2027), currently works for Nexen Tire as a Senior Researcher"},

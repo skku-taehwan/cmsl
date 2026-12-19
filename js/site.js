@@ -173,10 +173,10 @@
       const list = window.PUBS.filter(p => p.type === type && (!q || JSON.stringify(p).toLowerCase().includes(q)))
         .sort((a, b) => b.year - a.year);
       const years = [...new Set(list.map(p => p.year))];
-      /* bold one lab member (People or Alumni) per paper: the 1st author, otherwise the 2nd (co-first) author */
+      /* bold one person per paper: a lab member (People or Alumni) as 1st author, else as 2nd (co-first) author, else Prof. Suhr */
       const nk = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(Dr\.|Professor)\s+/, "").toLowerCase().replace(/[^a-z]/g, "");
       const lab = new Set([...(window.MEMBERS || []), ...(window.ALUMNI || [])].map(m => nk(m.name)));
-      const hl = a => { const au = a.split(", "); const k = lab.has(nk(au[0])) ? 0 : (au[1] && lab.has(nk(au[1])) ? 1 : -1); return au.map((x, i) => i === k ? `<b>${esc(x)}</b>` : esc(x)).join(", "); };
+      const hl = a => { const au = a.split(", "); let k = lab.has(nk(au[0])) ? 0 : (au[1] && lab.has(nk(au[1])) ? 1 : -1); if (k < 0) k = au.findIndex(x => /suhr$/.test(nk(x))); return au.map((x, i) => i === k ? `<b>${esc(x)}</b>` : esc(x)).join(", "); };
       $("#pubs").innerHTML = list.length ? years.map(y => `<h3 class="yr-h">${y}</h3><ol class="pubs">${list.filter(p => p.year === y).map(p => `
         <li>${p.doi ? `<a class="ttl" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="ttl">${esc(p.title)}</span>`}
         <div class="au">${hl(p.authors)}</div>
@@ -192,6 +192,15 @@
   }
 
   /* ---------- NEWS ---------- */
+  /* ---------- GLOBAL NETWORK: collaborator cards ---------- */
+  if (page === "network" && window.COLLABORATORS && $("#collab-people")) {
+    $("#collab-people").innerHTML = window.COLLABORATORS.map(c => `
+      <a class="gc card" href="${c.link}" target="_blank" rel="noopener">
+        <div class="gc-photo"><img src="${c.photo}" alt="${esc(c.name)}" loading="lazy"></div>
+        <h3>${esc(c.name)}</h3><p class="gc-t">${esc(c.title)}</p><p class="gc-i">${esc(c.inst)}</p>
+        <div class="gc-logo"><img src="assets/img/logos/${c.logo}.png" alt=""></div></a>`).join("");
+  }
+
   if (page === "news") {
     let cat = "All";
     const draw = () => {
