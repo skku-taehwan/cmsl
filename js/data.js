@@ -139,8 +139,8 @@ window.PI = {
     ["2020","Best Paper Award, Korean Society for Precision Engineering (KSPE)"],
     ["—","Best & Outstanding Paper Awards, Korean Society for Composite Materials (KSCM) (10 times)"],
     ["2007","Junior Faculty Award, University of Nevada"],
-    ["2009","US National Science Foundation Early Faculty Career Award"],
-    ["—","US Multidisciplinary University Research Initiative (MURI) Award, Air Force Office of Scientific Research (AFOSR)"],
+    ["2009","Faculty Early Career Development (CAREER) Award, US National Science Foundation (NSF)"],
+    ["2011","Multidisciplinary University Research Initiative (MURI) Award, US Air Force Office of Scientific Research (AFOSR)"],
     ["2016","Selected as an Overseas Distinguished Expert by the Chinese Government"],
     ["2010","Core Faculty Member, Center for Composite Materials (CCM), University of Delaware, USA"]]
 };
