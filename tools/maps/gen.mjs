@@ -173,7 +173,7 @@ const KR=[126.98,37.45],AC="#26a69a",IN="#e0883b",GV="#3d8fd1";
 const al2=[
  ["inm",0,6.99,49.24,AC,"L"],
  ["unah",0,-87.19,14.07,AC,"R"],["ud",0,-75.75,39.68,AC,"R"],["navair",0,-76.42,38.27,GV,"R"],
- [0,["Inner Mongolia","First Machinery"],109.84,40.66,IN,"T"],["chinalco",0,116.40,39.90,IN,"T"],["shanxi",0,112.55,37.87,AC,"T"],["cas",0,120.38,36.07,AC,"T"],["csu",0,112.97,28.20,AC,"T"],["xiamen",0,118.09,24.48,AC,"T"],
+["chinalco",0,116.40,39.90,IN,"T"],["shanxi",0,112.55,37.87,AC,"T"],["cas",0,120.38,36.07,AC,"T"],["csu",0,112.97,28.20,AC,"T"],["xiamen",0,118.09,24.48,AC,"T"],
  ["hyundai",0,...KR,IN,"B"],["lg",0,...KR,IN,"B"],["samsung",0,...KR,IN,"B"],["sk",0,...KR,IN,"B"],["hanwha",0,...KR,IN,"B"],["lig",0,...KR,IN,"B"],["kumho",0,...KR,IN,"B"],[0,["Nexen Tire"],...KR,IN,"B"],["dupont",0,...KR,IN,"B"],["skku",0,...KR,AC,"B"],["kitech",0,...KR,AC,"B"],["add",0,...KR,GV,"B"]
 ].map(([key,text,lon,lat,col,side],i)=>({key:key||null,text:text||[],lon,lat:lat+(side==="B"?0:0),col,side,n:1,_i:i}));
 /* spread the Korea cards' anchor points a little so lines fan out from the Korea marker */
