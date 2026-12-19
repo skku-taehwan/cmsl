@@ -124,19 +124,16 @@
         <div><h3>Professional Activities</h3><table class="tbl">${rows(P.positions)}</table></div>
         <div><h3>Awards & Honors</h3><table class="tbl">${rows(P.awards)}</table></div>
       </div>`;
-    const order = ["Post-doc Researcher", "Student", "Staff"];
+    const order = ["Post-doc Researcher", "Student", "Part-time Student", "Staff"];
     const M = window.MEMBERS;
-    const PT = window.PART_TIME;
-    const ptCard = PT ? `<div class="card member parttime"><div class="avatar">+${PT.count}</div>
-          <h3>${PT.count} Part-time Students</h3><div class="deg">${esc(PT.role)}</div>
-          <p><b>Company</b><br>${esc(PT.company)}</p></div>` : "";
     $("#members").innerHTML = M.length ? order.filter(g => M.some(m => m.group === g)).map(g => `
-      <h3 class="yr-h">${g === "Student" ? "Students" : g}</h3><div class="grid g4 members-grid">${M.filter(m => m.group === g).map(m => `
+      <h3 class="yr-h">${g === "Student" ? "Students" : g === "Part-time Student" ? "Part-time Students" : g}</h3><div class="grid g4 members-grid">${M.filter(m => m.group === g).map(m => `
         <div class="card member"><div class="avatar">${m.photo ? `<img src="${m.photo}" alt="${esc(m.name)}" loading="lazy">` : esc(m.name[0])}</div>
           <h3>${esc(m.name)}</h3>${m.role ? `<div class="deg">${esc(m.role)}</div>` : ""}
+          ${m.org ? `<p class="org">${esc(m.org)}</p>` : ""}
           ${m.interest ? `<p>${esc(m.interest)}</p>` : ""}
           ${m.email ? `<p class="ct">✉ <a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>` : ""}
-          ${m.phone ? `<p class="ct">☎ ${esc(m.phone)}</p>` : ""}</div>`).join("")}${g === "Student" ? ptCard : ""}</div>`).join("")
+          ${m.phone ? `<p class="ct">☎ ${esc(m.phone)}</p>` : ""}</div>`).join("")}</div>`).join("")
       : todo("기존 홈페이지 People 탭의 구성원 목록(이름·과정·이메일·연구분야·사진)을 data.js 의 MEMBERS 에 옮겨 주세요.");
     const A = window.ALUMNI, ys = [...new Set(A.map(a => a.year))];
     const UG = A.filter(a => a.year == null);
@@ -169,10 +166,10 @@
       const list = window.PUBS.filter(p => p.type === type && (!q || JSON.stringify(p).toLowerCase().includes(q)))
         .sort((a, b) => b.year - a.year);
       const years = [...new Set(list.map(p => p.year))];
-      /* bold lab members (People or Alumni) in the 1st or 2nd author position (incl. co-first authors) */
+      /* bold one lab member (People or Alumni) per paper: the 1st author, otherwise the 2nd (co-first) author */
       const nk = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(Dr\.|Professor)\s+/, "").toLowerCase().replace(/[^a-z]/g, "");
       const lab = new Set([...(window.MEMBERS || []), ...(window.ALUMNI || [])].map(m => nk(m.name)));
-      const hl = a => { const au = a.split(", "); return au.map((x, i) => i <= 1 && lab.has(nk(x)) ? `<b>${esc(x)}</b>` : esc(x)).join(", "); };
+      const hl = a => { const au = a.split(", "); const k = lab.has(nk(au[0])) ? 0 : (au[1] && lab.has(nk(au[1])) ? 1 : -1); return au.map((x, i) => i === k ? `<b>${esc(x)}</b>` : esc(x)).join(", "); };
       $("#pubs").innerHTML = list.length ? years.map(y => `<h3 class="yr-h">${y}</h3><ol class="pubs">${list.filter(p => p.year === y).map(p => `
         <li>${p.doi ? `<a class="ttl" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="ttl">${esc(p.title)}</span>`}
         <div class="au">${hl(p.authors)}</div>

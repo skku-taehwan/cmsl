@@ -243,8 +243,6 @@ body.draft .todo{display:block;background:#fff7e0;border:1px dashed #e0a800;colo
 
 .member p.ct{font-size:11.5px;margin:4px 0 0;overflow-wrap:anywhere;letter-spacing:-.01em}
 .members-grid .member{padding:22px 8px}
-.member.parttime .avatar{background:#e8f1f3;color:var(--teal-700);font-size:34px}
-.member.parttime p{font-size:13px}
 .alumni{display:grid;gap:0}
 .al-year{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .al-y{font-size:22px;font-weight:800;color:var(--teal-700)}
@@ -360,3 +358,5 @@ a.hot:hover .lbl,a.hot:focus-visible .lbl{filter:brightness(1.08);box-shadow:0 6
 a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
 .news-item h3 a{color:inherit}.news-item h3 a:hover{color:var(--teal-500)}
 .news-item .src{margin-top:8px;font-size:13.5px;font-weight:700}
+.member .org{font-size:13px;font-weight:600;color:var(--ink-2);margin:6px 0 0}
+.member .avatar:not(:has(img)){background:#e8f1f3;color:var(--teal-700);font-size:34px;font-weight:800;display:grid;place-items:center}

@@ -143,7 +143,7 @@ window.PI = {
     ["2010","Core Faculty Member, Center for Composite Materials (CCM), University of Delaware, USA"]]
 };
 
-/* group: "Post-doc Researcher" | "Student" | "Staff"
+/* group: "Post-doc Researcher" | "Student" | "Part-time Student" | "Staff"  (optional "org": company · title)
    role: e.g. "Ph.D. Candidate", "M.S. Candidate", "Administrative Assistant" (optional)
    email / interest: optional. photo: assets/img/people/<name>.jpg (square) */
 window.MEMBERS = [
@@ -167,14 +167,19 @@ window.MEMBERS = [
   {"name": "Hyun-seung Kang", "group": "Student", "role": "M.S. Candidate", "email": "kanghs0918@gmail.com", "photo": "assets/img/people/hyun-seung-kang.jpg"},
   {"name": "Minjae Jung", "group": "Student", "role": "M.S. Candidate", "email": "ewminjae@naver.com", "photo": "assets/img/people/minjae-jung.jpg"},
   {"name": "Yujin Park", "group": "Student", "role": "M.S. Candidate", "email": "pyj01823@naver.com", "photo": "assets/img/people/yujing-park.jpg"},
+  {"name": "Byoungcheol Song", "group": "Part-time Student", "role": "Ph.D. Candidate", "org": "Nexen Tire · Principal Researcher"},
+  {"name": "Baekhwan Kim", "group": "Part-time Student", "role": "Ph.D. Candidate (graduating Feb. 2027)", "org": "Nexen Tire · Senior Researcher"},
+  {"name": "Beomjun Woo", "group": "Part-time Student", "role": "M.S. Candidate", "org": "Samsung SDI"},
+  {"name": "Jiyoung Jang", "group": "Part-time Student", "role": "M.S. Candidate (graduating Feb. 2027)", "org": "Agency for Defense Development (ADD) · Researcher"},
   {"name": "Eunyoung Oh", "group": "Staff", "role": "3D Printing Hive Center", "email": "ey0208@skku.edu", "photo": "assets/img/people/eunyoung-oh.jpg", "phone": "031-299-4067"},
   {"name": "Jin Kyung Kim", "group": "Staff", "role": "Administrative Assistant", "email": "jing15@skku.edu", "photo": "assets/img/people/jinkyung-kim.jpg", "phone": "031-299-4143"}
 ];
 /* Shown as a card at the end of Students */
-window.PART_TIME = { count: 9, role: "M.S. or Ph.D. Candidate", company: "Hyundai Motors, Samsung SDI, LG Electronics, Hyundai Mobis, Nexen Tire, etc." };
 
 /* Alumni: newest first. year: graduation/leaving year (null = no year) */
 window.ALUMNI = [
+  {"name": "Baekhwan Kim", "year": 2027, "desc": "Ph.D. (expected Feb. 2027), currently works for Nexen Tire as a Senior Researcher"},
+  {"name": "Jiyoung Jang", "year": 2027, "desc": "M.S. (expected Feb. 2027), currently works for the Agency for Defense Development (ADD) as a Researcher"},
   {"name": "Minhwan Hwang", "year": 2026, "desc": "M.S. graduate, currently works for Hyundai EP"},
   {"name": "Quan Yuan", "year": 2026, "desc": "Ph.D. graduate, currently works for Inner Mongolia First Machinery Group Co., Ltd."},
   {"name": "Yali Zhang", "year": 2026, "desc": "Post-doc"},
@@ -187,12 +192,14 @@ window.ALUMNI = [
   {"name": "Hyeon-yeol Cho", "year": 2025, "desc": "M.S. graduate, currently works for Hanwha Vision"},
   {"name": "Wonsik Jeong", "year": 2025, "desc": "M.S. graduate, currently works for Samsung Electro-Mechanics"},
   {"name": "Tan Binh Nguyen", "year": 2025, "desc": "Post-doc, currently works for Leibniz Institute for New Materials as a Post Doctor"},
+  {"name": "Unseok Jung", "year": 2024, "desc": "Ph.D. graduate"},
   {"name": "Yongjian Fang", "year": 2024, "desc": "Ph.D. graduate, currently works for Central South Univ. as an Associate Professor"},
   {"name": "Kyeonghoon Kang", "year": 2024, "desc": "M.S. graduate, currently works for Samsung Electronics"},
   {"name": "Taeho Park", "year": 2024, "desc": "M.S. graduate, currently works for LG Electronics"},
   {"name": "Seung-Hyun Cho", "year": 2024, "desc": "Ph.D. graduate, currently works for DuPont Korea Inc."},
   {"name": "Bumyong Yoon", "year": 2024, "desc": "Ph.D. graduate, currently works for Hyundai Motors"},
   {"name": "Dong-Ju Lee", "year": 2024, "desc": "M.S. graduate, currently works for SK Chemical"},
+  {"name": "Kyung-Tae Yang", "year": 2023, "desc": "Ph.D. graduate, currently works for LG Electronics as a Principal Researcher"},
   {"name": "Ruonan Ding", "year": 2023, "desc": "Ph.D. graduate, currently works for Qingdao Institute of Bioenergy and Bioprocess Technology, Chinese Academy of Sciences as an Assistant Professor"},
   {"name": "Sungwon Kim", "year": 2023, "desc": "M.S. graduate, currently works for LG"},
   {"name": "Jihyun Kim", "year": 2023, "desc": "M.S. graduate, currently works for Hyundai Motors"},
@@ -222,7 +229,6 @@ window.ALUMNI = [
   {"name": "Young-Kyu Kim", "year": 2012, "desc": "Visiting researcher from LG Electronics Inc, Seoul, Korea"},
   {"name": "Dr. Kwang-Soo Kim", "year": 2011, "desc": "Visiting researcher from Korea Aerospace Research Institute, Daejeon, Korea"},
   {"name": "Kapchong Lee", "year": 2011, "desc": "Visiting researcher from Hyundai Motors Company, Junju, Korea"},
-  {"name": "Kyung-Tae Yang", "year": 2011, "desc": "Visiting researcher from LG Electronics Inc, Seoul, Korea"},
   {"name": "Benoît Bouveret", "year": 2011, "desc": "M.S. graduate from Arts et Métiers ParisTech, Paris, France"},
   {"name": "Professor Gyo Woo Lee", "year": 2010, "desc": "Chonbuk National University, Korea"},
   {"name": "Antonie Muller", "year": 2010, "desc": "M.S. graduate from Arts et Métiers ParisTech, Paris, France"},
