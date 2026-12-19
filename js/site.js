@@ -110,7 +110,7 @@
       drawApps();
     }
     $("#home-news").innerHTML = window.NEWS.slice(0, 3).map(n => `
-      <div class="news-item"><div class="d">${esc(n.date)}</div><div><h3>${n.link ? `<a href="${n.link}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.body)}</p></div></div>`).join("");
+      <div class="news-item"><div class="d">${esc(n.date)}${n.img ? `<a class="nthumb" href="${n.link || "news.html"}"${n.link ? ' target="_blank" rel="noopener"' : ""}><img src="${n.img}" alt="" loading="lazy"></a>` : ""}</div><div><h3>${n.link ? `<a href="${n.link}" target="_blank" rel="noopener">${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.body)}</p></div></div>`).join("");
   }
 
   /* ---------- PEOPLE ---------- */

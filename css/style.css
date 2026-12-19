@@ -417,3 +417,8 @@ a.at{text-decoration:none}a.at:hover{filter:brightness(1.07)}
 .ac li.bsr .ti{background:#3d8fd1}.ac li.green .ti{background:#7cb342}.ac li.battery .ti{background:#26a69a}.ac li.am .ti{background:#e0883b}
 .ac[data-a=ev] .ph,.ac[data-a=robot] .ph{background:#fff}.ac[data-a=uam] .ph{background:#e6e6e6}
 .apps-credit{text-align:right;font-size:11px;color:var(--muted);margin-top:10px}
+/* home news: small photo under the date */
+.news-item .nthumb{display:block;margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
+.news-item .nthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.news-item .nthumb:hover img{transform:scale(1.05)}
+@media (max-width:600px){.news-item .nthumb{width:140px;margin-bottom:6px}}
