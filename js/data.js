@@ -225,7 +225,7 @@ window.ALUMNI = [
   {"name": "Gyeongsik Ryu", "year": 2021, "desc": "M.S. graduate, currently works for Hyundai Motors"},
   {"name": "Jaehoon Bae", "year": 2019, "desc": "M.S. graduate, currently works for Republic of Korea Army"},
   {"name": "Eun-Joo Kong", "year": 2018, "desc": "M.S. graduate, currently works for SEOYON E-HWA"},
-  {"name": "Mei Wang", "year": 2017, "desc": "Post-doc, currently works for Shanxi University as a Professor (since 2017)"},
+  {"name": "Mei Wang", "year": 2017, "desc": "Post-doc (2014–2017), currently works for Shanxi University as a Professor (since 2017)"},
   {"name": "Ji Yeon Kim", "year": 2016, "desc": "M.S. graduate, currently works for Hyundai Motors Company, Korea"},
   {"name": "Jun Hyuk Kwon", "year": 2016, "desc": "M.S. graduate, currently works for Kumho Tire Corporation, Korea"},
   {"name": "Hye-soo Kim", "year": 2016, "desc": "M.S. graduate"},
