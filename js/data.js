@@ -169,9 +169,9 @@ window.MEMBERS = [
   {"name": "Minjae Jung", "group": "Student", "role": "M.S. Candidate", "email": "ewminjae@naver.com", "photo": "assets/img/people/minjae-jung.jpg"},
   {"name": "Yujin Park", "group": "Student", "role": "M.S. Candidate", "email": "pyj01823@naver.com", "photo": "assets/img/people/yujing-park.jpg"},
   {"name": "Byoungcheol Song", "group": "Part-time Student", "role": "Ph.D. Candidate", "org": "Nexen Tire · Principal Researcher"},
-  {"name": "Baekhwan Kim", "group": "Part-time Student", "role": "Ph.D. Candidate (graduating Feb. 2027)", "org": "Nexen Tire · Senior Researcher"},
+  {"name": "Baekhwan Kim", "group": "Part-time Student", "role": "Ph.D. Candidate", "org": "Nexen Tire · Senior Researcher"},
   {"name": "Beomjun Woo", "group": "Part-time Student", "role": "M.S. Candidate", "org": "Samsung SDI"},
-  {"name": "Jiyoung Jang", "group": "Part-time Student", "role": "M.S. Candidate (graduating Feb. 2027)", "org": "Agency for Defense Development (ADD) · Researcher"},
+  {"name": "Jiyoung Jang", "group": "Part-time Student", "role": "M.S. Candidate", "org": "Agency for Defense Development (ADD) · Researcher"},
   {"name": "Eunyoung Oh", "group": "Staff", "role": "3D Printing Hive Center", "email": "ey0208@skku.edu", "photo": "assets/img/people/eunyoung-oh.jpg", "phone": "031-299-4067"},
   {"name": "Jin Kyung Kim", "group": "Staff", "role": "Administrative Assistant", "email": "jing15@skku.edu", "photo": "assets/img/people/jinkyung-kim.jpg", "phone": "031-299-4143"}
 ];
@@ -192,6 +192,7 @@ window.ALUMNI = [
   {"name": "Ziyang Duan", "year": 2025, "desc": "Ph.D. graduate, currently works for Sungkyunkwan Univ. as a Post Doctor"},
   {"name": "Hyeon-yeol Cho", "year": 2025, "desc": "M.S. graduate, currently works for Hanwha Vision"},
   {"name": "Wonsik Jeong", "year": 2025, "desc": "M.S. graduate, currently works for Samsung Electro-Mechanics"},
+  {"name": "Zhihao Zhang", "year": 2025, "desc": "Visiting Professor (2024–2025), currently a Professor at Xiamen University"},
   {"name": "Tan Binh Nguyen", "year": 2025, "desc": "Post-doc, currently works for Leibniz Institute for New Materials as a Post Doctor"},
   {"name": "Unseok Jung", "year": 2024, "desc": "Ph.D. graduate"},
   {"name": "Yongjian Fang", "year": 2024, "desc": "Ph.D. graduate, currently works for Central South Univ. as an Associate Professor"},
@@ -223,6 +224,7 @@ window.ALUMNI = [
   {"name": "Sung Joon Park", "year": 2015, "desc": "M.S. graduate, currently works for Hanwha Corporation, Daejeon, Korea"},
   {"name": "Wenjie Zhao", "year": 2015, "desc": "Ph.D. graduate, currently works for J.P. Morgan Chase & Co."},
   {"name": "Yupeng Li", "year": 2015, "desc": "Ph.D. graduate"},
+  {"name": "Hyung-Ick Kim", "year": 2013, "desc": "Post-doc, currently works for the Korea Institute of Industrial Technology (KITECH)"},
   {"name": "Joshua Varischetti", "year": 2012, "desc": "Ph.D. graduate"},
   {"name": "James J. Sargianis", "year": 2012, "desc": "M.S. graduate, currently works for NAVAIR"},
   {"name": "Jae-Soon Jang", "year": 2012, "desc": "M.S. graduate, currently works as a postdoc for the Center for Composite Materials, University of Delaware"},
